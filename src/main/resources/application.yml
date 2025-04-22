@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: driver-priority-engine
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/driver_priority
+    username: postgres
+    password: sql
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update  # Consider using 'validate' in production
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# Scoring weights for DriverScoreComponent implementations
+score:
+  weights:
+    proximity: 0.4
+    rating: 0.3
+    performance: 0.3
+
+logging:
+  level:
+    root: INFO
+    com.yourcompany.driverpriority: DEBUG
